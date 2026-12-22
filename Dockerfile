@@ -25,7 +25,7 @@ COPY ./pyproject.toml ./README.md ./uv.lock* ./
 
 COPY ./app ./app
 
-RUN uv sync --frozen
+RUN uv sync --no-dev
 
 ENV PATH="/code/.venv/bin:$PATH"
 

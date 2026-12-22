@@ -1,0 +1,74 @@
+name: CI - Tests, Static Checks, Eval Schema & Terraform Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-lint:
+    name: Python Lint, Security & Unit/Eval Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install project and dev/lint dependencies
+        run: |
+          uv pip install --system -e . pytest pytest-asyncio ruff rouge-score tabulate
+
+      - name: Run ruff lint check
+        run: ruff check app tests
+
+      - name: Verify zero print() statements or hardcoded API keys in app/
+        run: |
+          python - <<'EOF'
+          import pathlib, re, sys
+          app_dir = pathlib.Path("app")
+          key_pattern = re.compile(r"AIza[0-9A-Za-z\-_]{20,}")
+          errors = []
+          for path in app_dir.rglob("*.py"):
+              text = path.read_text(encoding="utf-8")
+              if key_pattern.search(text):
+                  errors.append(f"Hardcoded API key pattern found in {path}")
+              for idx, line in enumerate(text.splitlines(), 1):
+                  s = line.strip()
+                  if not s.startswith("#") and "print(" in s:
+                      errors.append(f"Disallowed print() in {path}:{idx}")
+          if errors:
+              sys.stderr.write("\n".join(errors) + "\n")
+              sys.exit(1)
+          EOF
+
+      - name: Run unit tests and golden evalset schema verification
+        run: pytest -v tests/test_unit.py tests/unit tests/eval/test_eval_suite.py
+
+  terraform-validate:
+    name: Terraform IaC Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.11.4"
+
+      - name: Terraform format and validate (single-project)
+        working-directory: deployment/terraform/single-project
+        run: |
+          terraform init -backend=false
+          terraform validate

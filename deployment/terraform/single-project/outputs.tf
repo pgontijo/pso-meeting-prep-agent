@@ -16,3 +16,8 @@ output "logs_bucket_name" {
   description = "Logs storage bucket name"
   value       = google_storage_bucket.logs_data_bucket.name
 }
+
+output "briefing_webhook_secret_id" {
+  description = "Secret Manager secret ID for the briefing webhook signing token"
+  value       = google_secret_manager_secret.briefing_webhook_token.secret_id
+}

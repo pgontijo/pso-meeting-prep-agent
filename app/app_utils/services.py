@@ -54,9 +54,9 @@ def get_session_service():
             or os.environ.get("GOOGLE_CLOUD_LOCATION"),
             agent_engine_id=agent_engine_id,
         )
-    from google.adk.sessions.in_memory_session_service import InMemorySessionService
+    from app.memory.session_store import build_session_service
 
-    return InMemorySessionService()
+    return build_session_service()
 
 
 @functools.cache

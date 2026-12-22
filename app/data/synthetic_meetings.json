@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "dataset_version": "1.0.0",
+    "synthetic_notice": "100% synthetic dataset created for GEAP L200 assessment. Contains zero real customer, employee, or Google internal data.",
+    "generated_date": "2026-12-22"
+  },
+  "customers": {
+    "Acme Retail Corp": {
+      "customer_id": "CUST-ACME-001",
+      "customer_name": "Acme Retail Corp",
+      "industry": "Omnichannel Retail & E-Commerce",
+      "engagement_name": "Acme Cloud Infrastructure Modernization (Phase 2)",
+      "pso_lead": "Jordan Rivera (PSO Infrastructure Manager)",
+      "target_gcp_regions": ["us-central1", "us-east4"],
+      "sla_targets": {
+        "checkout_availability": "99.99%",
+        "disaster_recovery_rto_minutes": 15,
+        "disaster_recovery_rpo_minutes": 1
+      },
+      "finops_summary": {
+        "current_monthly_cloud_spend_usd": 285000,
+        "projected_post_optimization_usd": 243000,
+        "identified_savings_usd_per_month": 42000,
+        "key_levers": [
+          "3-year Compute Engine and GKE Committed Use Discounts (CUDs)",
+          "GKE Autopilot vertical pod autoscaling for bursty storefront workloads",
+          "Cloud Storage Autoclass lifecycle policies for product catalog media"
+        ]
+      },
+      "upcoming_meetings": [
+        {
+          "meeting_id": "MTG-ACME-001",
+          "title": "GKE Migration Review",
+          "workstream": "GKE",
+          "days_from_now": 1,
+          "scheduled_start_iso": "2026-12-23T14:00:00Z",
+          "duration_minutes": 60,
+          "attendees": [
+            {
+              "name": "Elena Vance",
+              "role": "VP of Platform Engineering (Acme Retail Corp)",
+              "email": "elena.vance@acmeretail.example.com"
+            },
+            {
+              "name": "Marcus Chen",
+              "role": "Lead Kubernetes Architect (Acme Retail Corp)",
+              "email": "marcus.chen@acmeretail.example.com"
+            },
+            {
+              "name": "Jordan Rivera",
+              "role": "PSO Infrastructure Manager",
+              "email": "jordan.rivera@pso-consulting.example.com"
+            }
+          ],
+          "agenda_items": [
+            "Validate GKE 1.31 Autopilot vs. Standard node pool sizing for acme-checkout-prod",
+            "Review Workload Identity Federation migration from legacy static JSON service account keys",
+            "Confirm PodDisruptionBudgets and blue/green traffic shifting plan via Gateway API",
+            "Approve go/no-go checklist for Wave 2 microservices cutover"
+          ],
+          "linked_risk_ids": ["RISK-GKE-001", "RISK-GKE-002"],
+          "prior_context_summary": "Wave 1 non-critical catalog services migrated cleanly; Wave 2 covers high-throughput checkout and inventory APIs requiring zero-downtime cutover before peak winter promotions."
+        },
+        {
+          "meeting_id": "MTG-ACME-002",
+          "title": "VPC Networking Cutover",
+          "workstream": "VPC",
+          "days_from_now": 2,
+          "scheduled_start_iso": "2026-12-24T16:00:00Z",
+          "duration_minutes": 90,
+          "attendees": [
+            {
+              "name": "Priya Patel",
+              "role": "Director of Network Security (Acme Retail Corp)",
+              "email": "priya.patel@acmeretail.example.com"
+            },
+            {
+              "name": "Devon Brooks",
+              "role": "Principal Network Engineer (Acme Retail Corp)",
+              "email": "devon.brooks@acmeretail.example.com"
+            },
+            {
+              "name": "Jordan Rivera",
+              "role": "PSO Infrastructure Manager",
+              "email": "jordan.rivera@pso-consulting.example.com"
+            }
+          ],
+          "agenda_items": [
+            "Finalize Shared VPC host-to-service project CIDR allocation (10.40.0.0/16) without on-prem overlap",
+            "Verify redundant 10 Gbps Dedicated Interconnect BGP MED failover across two metro POPs",
+            "Review Private Service Connect (PSC) endpoints for AlloyDB and payment gateway integration",
+            "Confirm Cloud Armor WAF rate-limiting rules and hierarchical firewall policies"
+          ],
+          "linked_risk_ids": ["RISK-VPC-001", "RISK-VPC-002"],
+          "prior_context_summary": "Last week's staging dry-run surfaced an asymmetric routing issue on the secondary Cloud Router when simulating POP-A maintenance; remediation patch is ready for sign-off."
+        },
+        {
+          "meeting_id": "MTG-ACME-003",
+          "title": "Disaster Recovery Drill",
+          "workstream": "DR",
+          "days_from_now": 4,
+          "scheduled_start_iso": "2026-12-26T15:00:00Z",
+          "duration_minutes": 120,
+          "attendees": [
+            {
+              "name": "Samira Al-Mansoor",
+              "role": "Head of Site Reliability Engineering (Acme Retail Corp)",
+              "email": "samira.almansoor@acmeretail.example.com"
+            },
+            {
+              "name": "Liam O'Connor",
+              "role": "Database Reliability Lead (Acme Retail Corp)",
+              "email": "liam.oconnor@acmeretail.example.com"
+            },
+            {
+              "name": "Jordan Rivera",
+              "role": "PSO Infrastructure Manager",
+              "email": "jordan.rivera@pso-consulting.example.com"
+            }
+          ],
+          "agenda_items": [
+            "Execute tabletop and live failover simulation from us-central1 to us-east4",
+            "Measure end-to-end RTO against 15-minute SLA and RPO against 1-minute SLA",
+            "Validate Cloud DNS health-check failover and Global External Application Load Balancer draining",
+            "Verify automated AlloyDB cross-region read-pool promotion and backup integrity checks"
+          ],
+          "linked_risk_ids": ["RISK-DR-001", "RISK-DR-002"],
+          "prior_context_summary": "Previous Q3 drill achieved 22-minute RTO due to manual DNS TTL wait and cold GKE cluster warm-up; automated Terraform failover runbook targets under 12 minutes."
+        },
+        {
+          "meeting_id": "MTG-ACME-004",
+          "title": "Executive Steering Committee",
+          "workstream": "FinOps",
+          "days_from_now": 6,
+          "scheduled_start_iso": "2026-12-28T17:00:00Z",
+          "duration_minutes": 60,
+          "attendees": [
+            {
+              "name": "Carlos Mendez",
+              "role": "Chief Technology Officer (Acme Retail Corp)",
+              "email": "carlos.mendez@acmeretail.example.com"
+            },
+            {
+              "name": "Hannah Lindqvist",
+              "role": "VP of Finance & Cloud FinOps (Acme Retail Corp)",
+              "email": "hannah.lindqvist@acmeretail.example.com"
+            },
+            {
+              "name": "Elena Vance",
+              "role": "VP of Platform Engineering (Acme Retail Corp)",
+              "email": "elena.vance@acmeretail.example.com"
+            },
+            {
+              "name": "Jordan Rivera",
+              "role": "PSO Infrastructure Manager",
+              "email": "jordan.rivera@pso-consulting.example.com"
+            }
+          ],
+          "agenda_items": [
+            "Present overall Phase 2 migration scorecard (78% workloads migrated, AMBER due to VPC routing & DR RTO)",
+            "Review FinOps optimization roadmap targeting $42,000/month savings via 3-year CUDs and GKE rightsizing",
+            "Escalate executive decision on legacy ERP cutover freeze window",
+            "Align on Q1 observability maturity goals and SRE handover criteria"
+          ],
+          "linked_risk_ids": ["RISK-FINOPS-001", "RISK-GKE-001", "RISK-DR-001"],
+          "prior_context_summary": "CFO and CTO requested transparent visibility into dual-run migration costs and concrete sign-off dates before retiring the legacy colocation facility in Q1."
+        }
+      ],
+      "infra_risks": [
+        {
+          "risk_id": "RISK-GKE-001",
+          "meeting_id": "MTG-ACME-001",
+          "workstream": "GKE",
+          "severity": "CRITICAL",
+          "title": "Legacy static service account keys still active in checkout payment pods",
+          "description": "Three legacy payment adapter microservices still mount exported JSON service account keys instead of using GKE Workload Identity Federation, creating credential sprawl and blocking security sign-off.",
+          "impact": "Blocks Wave 2 production cutover and fails PCI-DSS compliance audit requirement.",
+          "mitigation_plan": "Complete Workload Identity binding PRs in staging, rotate and revoke legacy keys via Secret Manager, and enforce Organization Policy iam.disableServiceAccountKeyCreation.",
+          "owner": "Marcus Chen",
+          "status": "IN_PROGRESS",
+          "target_resolution_date": "2026-12-27"
+        },
+        {
+          "risk_id": "RISK-GKE-002",
+          "meeting_id": "MTG-ACME-001",
+          "workstream": "GKE",
+          "severity": "HIGH",
+          "title": "Missing PodDisruptionBudgets and aggressive HPA scale-down on checkout API",
+          "description": "During synthetic Black Friday load tests, rapid node upgrades evicted 40% of checkout replicas simultaneously, spiking p99 latency above 1,800ms.",
+          "impact": "Potential checkout timeouts during GKE control plane maintenance windows.",
+          "mitigation_plan": "Apply minAvailable: 80% PodDisruptionBudgets, configure surge upgrade strategy, and add 300s HPA stabilizationWindowSeconds.",
+          "owner": "Elena Vance",
+          "status": "OPEN",
+          "target_resolution_date": "2026-12-26"
+        },
+        {
+          "risk_id": "RISK-VPC-001",
+          "meeting_id": "MTG-ACME-002",
+          "workstream": "VPC",
+          "severity": "CRITICAL",
+          "title": "Asymmetric BGP routing during primary Dedicated Interconnect failover",
+          "description": "Staging failover drill showed outbound traffic returning via Cloud VPN instead of secondary Interconnect POP due to mismatched BGP MED priorities on 203.0.113.10 peering sessions.",
+          "impact": "Stateful on-prem firewall drops asymmetric packets, causing 4-minute inventory sync outage.",
+          "mitigation_plan": "Standardize BGP advertised route priorities (100 primary / 200 secondary) across both Cloud Routers and validate bidirectional symmetry before production cutover.",
+          "owner": "Devon Brooks",
+          "status": "IN_PROGRESS",
+          "target_resolution_date": "2026-12-24"
+        },
+        {
+          "risk_id": "RISK-VPC-002",
+          "meeting_id": "MTG-ACME-002",
+          "workstream": "VPC",
+          "severity": "MEDIUM",
+          "title": "Overlapping RFC 1918 subnet in regional warehouse branch",
+          "description": "Legacy warehouse network uses 10.40.200.0/24 which collides with planned GKE secondary pod range if not excluded from Shared VPC custom route advertisements.",
+          "impact": "Warehouse barcode scanners would lose connectivity to cloud inventory APIs post-cutover.",
+          "mitigation_plan": "Re-allocate GKE pod range to 10.96.0.0/14 and deploy Private NAT for overlapping branch segments.",
+          "owner": "Priya Patel",
+          "status": "MITIGATED_PENDING_VERIFY",
+          "target_resolution_date": "2026-12-25"
+        },
+        {
+          "risk_id": "RISK-DR-001",
+          "meeting_id": "MTG-ACME-003",
+          "workstream": "DR",
+          "severity": "HIGH",
+          "title": "Measured regional failover RTO (22 min) exceeds 15-minute SLA",
+          "description": "Cold standby GKE node provisioning in us-east4 and 300-second DNS TTL caused the prior DR exercise to exceed the contractual 15-minute RTO target.",
+          "impact": "Non-compliance with executive business continuity SLA for peak retail operations.",
+          "mitigation_plan": "Maintain warm minimal replica pilot-light in us-east4, lower Cloud DNS TTL to 30s, and automate AlloyDB read-pool promotion via Cloud Build DR runbook.",
+          "owner": "Samira Al-Mansoor",
+          "status": "OPEN",
+          "target_resolution_date": "2026-12-26"
+        },
+        {
+          "risk_id": "RISK-DR-002",
+          "meeting_id": "MTG-ACME-003",
+          "workstream": "DR",
+          "severity": "MEDIUM",
+          "title": "Unverified Secret Manager regional replication for us-east4 failover",
+          "description": "Two newly added fulfillment secrets were created with single-region user-managed replication in us-central1 rather than multi-region replication.",
+          "impact": "Order fulfillment pods in us-east4 would fail startup probes during a full us-central1 outage.",
+          "mitigation_plan": "Migrate secrets to automatic or dual-region (us-central1 + us-east4) replication via Terraform and verify secret accessor IAM bindings.",
+          "owner": "Liam O'Connor",
+          "status": "OPEN",
+          "target_resolution_date": "2026-12-25"
+        },
+        {
+          "risk_id": "RISK-FINOPS-001",
+          "meeting_id": "MTG-ACME-004",
+          "workstream": "FinOps",
+          "severity": "HIGH",
+          "title": "Dual-run cloud + colocation infrastructure exceeding Q4 budget by 14%",
+          "description": "Delayed decommission of legacy colocation racks alongside over-provisioned staging GKE clusters created a $39,900 monthly budget variance.",
+          "impact": "Executive Finance scrutiny and risk of delaying Phase 3 AI analytics funding.",
+          "mitigation_plan": "Approve 3-year CUD purchase ($28k/month savings), schedule non-prod cluster off-hours scaling ($14k/month savings), and lock colocation exit date.",
+          "owner": "Hannah Lindqvist",
+          "status": "OPEN",
+          "target_resolution_date": "2026-12-29"
+        }
+      ],
+      "past_meeting_notes": [
+        {
+          "note_id": "NOTE-ACME-101",
+          "meeting_topic": "Wave 1 GKE Retrospective & Security Audit",
+          "date": "2026-12-15",
+          "key_decisions": [
+            "Approved GKE Gateway API as standard ingress controller replacing legacy NGINX ingress",
+            "Mandated zero static service account keys prior to Wave 2 checkout cutover"
+          ],
+          "open_action_items": [
+            "Marcus Chen to migrate 3 payment adapters to Workload Identity Federation",
+            "Jordan Rivera to deliver Wave 2 risk-adjusted readiness scorecard for Steering Committee"
+          ],
+          "stakeholder_sentiment": "Constructive but focused heavily on security compliance and zero-downtime assurance."
+        },
+        {
+          "note_id": "NOTE-ACME-102",
+          "meeting_topic": "Networking & Interconnect Pre-Cutover Checkpoint",
+          "date": "2026-12-18",
+          "key_decisions": [
+            "Agreed to move GKE pod CIDR out of 10.40.0.0/16 to avoid warehouse branch overlap",
+            "Required clean BGP failover packet capture before production cutover approval"
+          ],
+          "open_action_items": [
+            "Devon Brooks to publish updated Cloud Router BGP MED configuration in Terraform",
+            "Priya Patel to review Cloud Armor OWASP rule tuning logs"
+          ],
+          "stakeholder_sentiment": "Cautious; Network Security requires empirical failover evidence before signing change ticket."
+        },
+        {
+          "note_id": "NOTE-ACME-103",
+          "meeting_topic": "FinOps Monthly Cloud Cost Review",
+          "date": "2026-12-19",
+          "key_decisions": [
+            "Finance agreed to evaluate 3-year Compute Engine/GKE CUDs contingent on Steering Committee approval",
+            "Enabled BigQuery billing export dashboards by workstream label"
+          ],
+          "open_action_items": [
+            "Hannah Lindqvist and Jordan Rivera to present $42k/month savings plan at Executive Steering Committee"
+          ],
+          "stakeholder_sentiment": "Urgent focus on eliminating dual-run burn rate while protecting checkout reliability."
+        }
+      ]
+    }
+  }
+}
